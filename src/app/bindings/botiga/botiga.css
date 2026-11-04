@@ -1,16 +1,5 @@
-.esgotat{
-    color: red;
-}
-
-.oferta{
-    color: green;
-}
-
-.compacte .fitxa{
-    
-}
-
-.confirmat {
-    border: 2px solid #70AD47;
-    background: #F0FFF0;
+.graella{
+    display: flex;
+    flex-wrap:  wrap;
+    gap: 16px;
 }

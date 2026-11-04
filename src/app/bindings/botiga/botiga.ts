@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ProducteLab, PRODUCTES_LAB } from '../producte-lab';
+import { FitxaProducte } from '../fitxa-producte/fitxa-producte';
 
 @Component({
   selector: 'app-botiga',
-  imports: [],
+  imports: [FitxaProducte],
   templateUrl: './botiga.html',
   styleUrl: './botiga.css',
 })
@@ -12,6 +13,8 @@ export class Botiga {
   productes: ProducteLab[] = PRODUCTES_LAB;
   modeCompacte = false;
   carret: number[]= [];
+  cerca = '';
+
 
   afegitAlCarret = false;
   /* crear un metode per mostrar el que hi ha al carret*/
@@ -22,25 +25,32 @@ export class Botiga {
   producteDestacat(p: ProducteLab){
     return p.preu > 500;
   }
-  classesFitxa(p: ProducteLab): string{
-    const classes = ['fitxa'];
-    if(p.preu > 500) classes.push('destacat');
-    if(p.preu< 50) classes.push('oferta');
-    if(p.estoc === 0) classes.push('esgotat');
-    return classes.join('');
-  }
-  imatgeSegura (p: ProducteLab): string{
-    return p.imatgeUrl || 'https://picsum.photos/seed/picsum/200/300'
-  }
-
-  urlFitxa(p: ProducteLab): string{
-    return `https://botica.cat/producte/${p.id}`;
-  }
 
   afegir(p: ProducteLab) : void {
-    this.afegitAlCarret = true;
-    if(p && this.teEstoc(p)){
+    if(this.teEstoc(p) && this.alCarret(p)){
       this.carret.push(p.id);
     }
+  }
+
+  alCarret(p: ProducteLab): boolean{
+    return this.carret.includes(p.id);
+  }
+
+  treure(p: ProducteLab):void{
+    this.carret = this.carret.filter(id => id !== p.id)
+  }
+
+  get totalCarret(): number{
+    return this.productes.filter(p=> this.alCarret(p)) //es queda amb els productes que hi ha al carret
+    .reduce((total, p) => total + p.preu, 0); //reduce suma els seus preus començant per 0
+  }
+
+  onCerca (event: Event) : void {
+    this.cerca = (event.target as HTMLInputElement).value;
+  }
+
+  get productesVisibles () : ProducteLab[]{
+    const text = this.cerca.trim().toLowerCase()
+    return this.productes.filter(p => p.nom.toLowerCase().includes(text));
   }
 }
