@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PRODUCTES } from '../../data/productes';
 import { Producte } from '../../interfaces/producte';
 
@@ -17,7 +17,9 @@ export class NouProducte {
 
   //FormControl - FormGroup
   form = new FormGroup ({
-    nom: new FormControl ('', {nonNullable:true}),
+    nom: new FormControl ('', 
+      {nonNullable:true, validators: [Validators.required, Validators.minLength(3)]},
+    ),
     preu: new FormControl (0, {nonNullable:true}),
     estoc: new FormControl (0, {nonNullable:true}),
     categoria: new FormControl('Informàtica', {nonNullable:true}),

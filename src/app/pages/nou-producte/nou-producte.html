@@ -2,29 +2,38 @@
     <h1> NOU PRODUCTE </h1>
 
     <form [formGroup]="form" (ngSubmit)="desar()">
-        <label> Nom: 
+        <label> Nom:
             <input type="text" formControlName="nom">
+            @if(form.controls.nom.touched){
+                @if(form.controls.nom.invalid){
+                <small class="error"> El nom és obligatori </small>
+                }
+                @if(form.controls.nom.hasError('minlength')){
+                <small class="error"> Mínim 3 caràcters </small>
+                }
+            }
+
         </label><br>
-        <label> Preu: 
+        <label> Preu:
             <input type="number" formControlName="preu">
         </label><br>
-         <label> Estoc: 
+        <label> Estoc:
             <input type="number" formControlName="estoc">
         </label>
         <br>
         <label> Categoria:
             <select formControlName="categoria">
                 @for(c of categories; track c){
-                    <option [value] = "c"> {{c}} </option>
+                <option [value]="c"> {{c}} </option>
                 }
             </select>
         </label>
         <br>
         <label>Url de la imatge:
-            <input type="text" formControlName="imatgeUrl"> 
+            <input type="text" formControlName="imatgeUrl">
         </label>
         <br>
-        <label> Descripció: 
+        <label> Descripció:
             <textarea formControlName="descripcio"></textarea>
         </label><br>
         <button type="submit"> ENVIA </button>
@@ -34,6 +43,7 @@
 
     <pre>
         {{form.value | json}}
+        {{form.controls.nom.errors | json}}
     </pre>
 
 </section>
