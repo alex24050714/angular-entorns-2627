@@ -1,1 +1,39 @@
-<p>nou-producte works!</p>
+<section class="nou">
+    <h1> NOU PRODUCTE </h1>
+
+    <form [formGroup]="form">
+        <label> Nom: 
+            <input type="text" formControlName="nom">
+        </label><br>
+        <label> Preu: 
+            <input type="number" formControlName="preu">
+        </label><br>
+         <label> Estoc: 
+            <input type="number" formControlName="estoc">
+        </label>
+        <br>
+        <label> Categoria:
+            <select formControlName="categoria">
+                @for(c of categories; track c){
+                    <option [value] = "c"> {{c}} </option>
+                }
+            </select>
+        </label>
+        <br>
+        <label>Url de la imatge:
+            <input type="text" formControlName="imatgeUrl"> 
+        </label>
+        <br>
+        <label> Descripció: 
+            <textarea formControlName="descripcio"></textarea>
+        </label><br>
+        <button type="submit"> ENVIA </button>
+
+    </form>
+
+
+    <pre>
+        {{form.value | json}}
+    </pre>
+
+</section>
