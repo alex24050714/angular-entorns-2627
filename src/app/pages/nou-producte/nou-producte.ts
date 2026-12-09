@@ -1,6 +1,9 @@
 import { JsonPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { PRODUCTES } from '../../data/productes';
+import { Producte } from '../../interfaces/producte';
 
 @Component({
   selector: 'app-nou-producte',
@@ -9,17 +12,29 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './nou-producte.css',
 })
 export class NouProducte {
+  private router = inject (Router);
   categories = ['Informàtica', 'Perifèrics', 'Pantalles', 'Àudio'];
 
   //FormControl - FormGroup
   form = new FormGroup ({
-    nom: new FormControl (''),
-    preu: new FormControl (0),
-    estoc: new FormControl (0),
-    categoria: new FormControl('Informàtica'),
-    imatgeUrl: new FormControl(''),
-    descripcio: new FormControl(''),
+    nom: new FormControl ('', {nonNullable:true}),
+    preu: new FormControl (0, {nonNullable:true}),
+    estoc: new FormControl (0, {nonNullable:true}),
+    categoria: new FormControl('Informàtica', {nonNullable:true}),
+    imatgeUrl: new FormControl('', {nonNullable:true}),
+    descripcio: new FormControl('', {nonNullable:true}),
   });
+
+  desar(): void{
+    const nouId = Math.max(...PRODUCTES.map(p => p.id)) + 1;
+    const nouProducte: Producte = {id: nouId, ...this.form.getRawValue()};
+
+    PRODUCTES.push(nouProducte);
+    this.form.reset();
+    this.router.navigate(['/botiga']);
+
+  }
+
 
 
 }

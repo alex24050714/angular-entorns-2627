@@ -1,7 +1,7 @@
 <section class="nou">
     <h1> NOU PRODUCTE </h1>
 
-    <form [formGroup]="form">
+    <form [formGroup]="form" (ngSubmit)="desar()">
         <label> Nom: 
             <input type="text" formControlName="nom">
         </label><br>
