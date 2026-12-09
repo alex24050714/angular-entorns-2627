@@ -16,7 +16,16 @@
         </label><br>
         <label> Preu:
             <input type="number" formControlName="preu">
+            @if(form.controls.preu.touched){
+                @if(form.controls.preu.invalid){
+                <small class="error"> El preu és obligatori </small>
+                }
+                @if(form.controls.preu.hasError('min')){
+                <small class="error"> El preu ha de ser > 0 </small>
+                }
+            }
         </label><br>
+        
         <label> Estoc:
             <input type="number" formControlName="estoc">
         </label>
@@ -36,7 +45,7 @@
         <label> Descripció:
             <textarea formControlName="descripcio"></textarea>
         </label><br>
-        <button type="submit"> ENVIA </button>
+        <button type="submit" [disabled] = "form.invalid"> ENVIA </button>
 
     </form>
 
@@ -44,6 +53,8 @@
     <pre>
         {{form.value | json}}
         {{form.controls.nom.errors | json}}
+        {{form.controls.preu.errors | json}}
+        {{form.status}}
     </pre>
 
 </section>

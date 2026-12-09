@@ -20,7 +20,9 @@ export class NouProducte {
     nom: new FormControl ('', 
       {nonNullable:true, validators: [Validators.required, Validators.minLength(3)]},
     ),
-    preu: new FormControl (0, {nonNullable:true}),
+    preu: new FormControl (0, {nonNullable:true,
+      validators: [Validators.required, Validators.min(0.01)]
+    }),
     estoc: new FormControl (0, {nonNullable:true}),
     categoria: new FormControl('Informàtica', {nonNullable:true}),
     imatgeUrl: new FormControl('', {nonNullable:true}),
@@ -28,6 +30,7 @@ export class NouProducte {
   });
 
   desar(): void{
+    if(this.form.invalid) return;
     const nouId = Math.max(...PRODUCTES.map(p => p.id)) + 1;
     const nouProducte: Producte = {id: nouId, ...this.form.getRawValue()};
 
