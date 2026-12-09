@@ -3,6 +3,7 @@ import { Botiga } from './bindings/botiga/botiga';
 import { Inici } from './pages/inici/inici';
 import { NoTrobat } from './pages/no-trobat/no-trobat';
 import { DetallProducte } from './pages/detall-producte/detall-producte';
+import { NouProducte } from './pages/nou-producte/nou-producte';
 
 /* app.routes.ts -- fitxer on definirem les rutes i les mostrarem amb <router-outlet> */
 /* routerLink + routerLinkActive */
@@ -17,6 +18,9 @@ export const routes: Routes = [
     },
     {
         path: 'home', redirectTo: '', pathMatch: 'full' //redirecció 
+    },
+    {
+        path: 'botiga/nou', component: NouProducte, title: 'Nou Producte'
     },
     {
         path: 'botiga/:id', component: DetallProducte, title: 'Detall producte'
